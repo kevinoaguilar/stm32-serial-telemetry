@@ -185,4 +185,8 @@ A warning anywhere fails the build in CI, and a data race fails the `tsan` job. 
 - [x] COBS framing with a `0x00` delimiter, plus CRC-16, on both ends
 - [x] Background reader thread with a thread-safe queue (`std::thread`, `std::mutex`, `std::condition_variable`, `std::atomic`) and clean shutdown
 - [x] CMake build, GoogleTest unit tests, GitHub Actions CI on Linux and Windows with `-Werror`, ThreadSanitizer job
-- [ ] Fault-injecting source for robustness tests
+- [ ] Firmware timing with a hardware timer interrupt instead of `HAL_Delay`, and non-blocking UART sends (interrupt or DMA), checked with a logic analyzer
+- [ ] I2C sensor drivers for a BME280 (temperature, humidity, pressure) and an MPU-6050 (accelerometer, gyroscope), sending real readings in the payload
+- [ ] One shared C file for CRC-16 and COBS, compiled by both the host and the firmware
+- [ ] UART bootloader on the STM32 that installs new firmware sent by the host
+- [ ] Robustness tests with fault injection (a deterministic bit-flip source is done; seeded random faults and many-seed tests remain)
